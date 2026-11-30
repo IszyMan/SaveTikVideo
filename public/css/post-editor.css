@@ -1,0 +1,259 @@
+/*==================================================
+    POST EDITOR WRAPPER
+==================================================*/
+
+.st-post-editor {
+    max-width: 1200px;
+    color: #111;
+}
+
+.st-post-editor *,
+.st-post-editor *::before,
+.st-post-editor *::after {
+    box-sizing: border-box;
+}
+
+.st-post-editor .st-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 24px;
+}
+
+.st-post-editor .st-layout > * {
+    min-width: 0;
+}
+
+/*==================================================
+    SECTIONS
+==================================================*/
+
+.st-post-editor .st-section {
+    margin-bottom: 20px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.st-post-editor .st-section > h2 {
+    margin: 0;
+    padding: 12px 16px;
+    border-bottom: 1px solid #e0e0e0;
+    border-radius: 8px 8px 0 0;
+    background: #f5f5f5;
+    color: #333;
+    font: 700 14px/1.4 Arial, sans-serif;
+}
+
+.st-post-editor .st-section-body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px;
+}
+
+.st-post-editor .st-help {
+    margin: 0;
+    color: #555;
+    font: 14px/1.6 Arial, sans-serif;
+}
+
+.st-post-editor small {
+    color: #666;
+    line-height: 1.5;
+}
+
+/*==================================================
+    FORM FIELDS
+==================================================*/
+
+.st-post-editor label {
+    display: block;
+    font: 600 14px/1.5 Arial, sans-serif;
+}
+
+.st-post-editor label > input:not([type="checkbox"]),
+.st-post-editor label > select,
+.st-post-editor label > textarea {
+    display: block;
+    width: 100%;
+    margin-top: 7px;
+    padding: 11px;
+    border: 1px solid #dcdcdc;
+    border-radius: 7px;
+    background: #fff;
+    color: #111;
+    font: 400 15px/1.5 Arial, sans-serif;
+}
+
+.st-post-editor label > input:focus,
+.st-post-editor label > select:focus,
+.st-post-editor label > textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.st-post-editor textarea {
+    resize: vertical;
+}
+
+.st-post-editor .st-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.st-post-editor .st-checkbox input {
+    width: 16px;
+    height: 16px;
+}
+
+/*==================================================
+    CONTENT BLOCKS
+==================================================*/
+
+.st-post-editor .st-block {
+    margin-bottom: 18px;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+}
+
+.st-post-editor .st-block > label {
+    margin-top: 12px;
+}
+
+.st-post-editor .st-block-heading {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.st-post-editor .st-block-heading > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.st-post-editor button[data-action],
+.st-post-editor button[data-add] {
+    width: auto;
+    padding: 7px 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background: #f5f5f5;
+    color: #222;
+    cursor: pointer;
+    font: 500 13px/1.4 Arial, sans-serif;
+}
+
+.st-post-editor button[data-action]:hover,
+.st-post-editor button[data-add]:hover {
+    border-color: #999;
+    background: #eaeaea;
+}
+
+.st-post-editor button[data-action="delete"] {
+    color: #b91c1c;
+}
+
+.st-post-editor .st-add-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/*==================================================
+    QUILL — SAME TOOLBAR STYLE AS TRENDYBEATZ
+==================================================*/
+
+.st-post-editor .ql-toolbar.ql-snow {
+    border-color: #ccc;
+    background: #f5f5f5;
+}
+
+.st-post-editor .ql-container.ql-snow {
+    border-color: #ccc;
+    background: #fff;
+}
+
+.st-post-editor .ql-editor {
+    min-height: 400px;
+    color: #111;
+    font: 15px/1.7 Georgia, serif;
+}
+
+.st-post-editor .ql-editor img {
+    max-width: 100%;
+    height: auto;
+}
+
+.st-post-editor .ql-snow .ql-stroke {
+    stroke: #444;
+}
+
+.st-post-editor .ql-snow .ql-fill {
+    fill: #444;
+}
+
+.st-post-editor .ql-snow .ql-picker {
+    color: #444;
+}
+
+/*==================================================
+    PREVIEWS
+==================================================*/
+
+.st-post-editor .st-preview {
+    display: block;
+    max-width: 100%;
+    max-height: 220px;
+    margin-top: 10px;
+    border: 2px solid #16803d;
+    border-radius: 6px;
+    object-fit: contain;
+}
+
+.st-post-editor iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+}
+
+.st-post-editor [hidden] {
+    display: none !important;
+}
+
+/*==================================================
+    VALIDATION
+==================================================*/
+
+.st-post-editor .st-errors,
+.st-post-editor #editor-error {
+    padding: 12px;
+    border-radius: 6px;
+    background: #fff1f2;
+    color: #991b1b;
+}
+
+.st-post-editor .st-errors {
+    margin-bottom: 20px;
+}
+
+.st-post-editor .st-errors ul {
+    padding-left: 20px;
+}
+
+/*==================================================
+    RESPONSIVE
+==================================================*/
+
+@media (max-width: 900px) {
+    .st-post-editor .st-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
